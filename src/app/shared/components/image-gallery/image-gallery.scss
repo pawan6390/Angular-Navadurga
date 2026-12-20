@@ -1,0 +1,63 @@
+@use 'tokens' as t;
+
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  @include t.surface(12px);
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+
+  app-asset-image {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover app-asset-image,
+  &:focus-visible app-asset-image {
+    transform: scale(1.04);
+  }
+}
+
+.overlay {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(43 26 20 / 70%);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tile:hover .overlay,
+.tile:focus-visible .overlay {
+  opacity: 1;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.8rem 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--c-muted);
+
+  strong {
+    color: var(--c-ink);
+    font-size: 0.95rem;
+  }
+}

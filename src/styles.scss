@@ -1,0 +1,187 @@
+@use '@angular/material' as mat;
+@use 'tokens' as t;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$red-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: 'Mukta, sans-serif',
+        brand-family: 'Yatra One, Mukta, serif',
+        bold-weight: 600,
+        medium-weight: 600,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+}
+
+:root {
+  // Palette: kumkum red, sindoor, saffron, gold on cream and warm white.
+  --c-kumkum: #7f1710;
+  --c-sindoor: #b3261e;
+  --c-saffron: #e8861a;
+  --c-saffron-text: #9a5000;
+  --c-gold: #c99a2e;
+  --c-cream: #fbf3e4;
+  --c-paper: #fffcf6;
+  --c-ink: #2b1a14;
+  --c-muted: #6b4f44;
+  --c-line: #e9d9bf;
+
+  --font-display: 'Yatra One', 'Mukta', serif;
+  --font-body: 'Mukta', system-ui, sans-serif;
+  --font-verse: 'Tiro Devanagari Hindi', 'Mukta', serif;
+
+  // Point Material's colour roles at the same palette so buttons, inputs and dialogs match.
+  --mat-sys-primary: #7f1710;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #f9dcd3;
+  --mat-sys-on-primary-container: #410a06;
+  --mat-sys-surface: #fffcf6;
+  --mat-sys-surface-container-lowest: #fffcf6;
+  --mat-sys-surface-container-low: #fbf3e4;
+  --mat-sys-surface-container: #f7ecd8;
+  --mat-sys-surface-container-high: #f2e4cb;
+  --mat-sys-on-surface: #2b1a14;
+  --mat-sys-on-surface-variant: #6b4f44;
+  --mat-sys-outline: #8c6f5f;
+  --mat-sys-outline-variant: #e0cdb0;
+
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--c-ink);
+  --bs-body-bg: var(--c-paper);
+  --bs-border-color: var(--c-line);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--c-kumkum);
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+a {
+  color: var(--c-sindoor);
+  text-underline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-saffron);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--c-kumkum);
+  color: #fff;
+  border-radius: 6px;
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: 0.75rem;
+  }
+}
+
+.page-section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+  &--tint {
+    background: var(--c-cream);
+    border-block: 1px solid var(--c-line);
+  }
+}
+
+.prose {
+  @include t.prose;
+}
+
+.hindi {
+  font-family: var(--font-display);
+}
+
+.muted {
+  color: var(--c-muted);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-cream);
+  font-size: 0.92rem;
+  color: var(--c-ink);
+}
+
+.callout {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--c-gold);
+  background: var(--c-cream);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.98rem;
+  color: var(--c-muted);
+}
+
+.mat-mdc-snack-bar-container {
+  --mat-snack-bar-container-color: #2b1a14;
+  --mat-snack-bar-supporting-text-color: #fffcf6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

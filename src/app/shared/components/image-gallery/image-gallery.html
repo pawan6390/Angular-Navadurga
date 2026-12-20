@@ -1,0 +1,14 @@
+<ul class="row g-3 grid">
+  @for (image of images(); track image.id; let i = $index) {
+    <li class="col-6 col-md-4 col-xl-3">
+      <button type="button" class="tile" (click)="openViewer(i)" [attr.aria-label]="'Enlarge image: ' + image.title">
+        <app-asset-image [asset]="image.asset" ratio="4 / 3" />
+        <span class="overlay" aria-hidden="true"><mat-icon>zoom_in</mat-icon></span>
+        <span class="label">
+          <strong>{{ image.title }}</strong>
+          <span>{{ image.caption }}</span>
+        </span>
+      </button>
+    </li>
+  }
+</ul>

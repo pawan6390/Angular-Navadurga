@@ -1,0 +1,40 @@
+<app-page-header
+  title="The Nine Devi"
+  titleHi="नवदुर्गा"
+  subtitle="One form for each night of Navratri. Search by name, or type a day number such as 4."
+/>
+
+<section class="page-section">
+  <div class="container">
+    <mat-form-field class="search" appearance="outline">
+      <mat-label>Search Devi</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput type="search" [formControl]="searchControl" placeholder="Try Kalaratri, कात्यायनी or day 7" />
+      @if (searchControl.value) {
+        <button matSuffix mat-icon-button type="button" aria-label="Clear search" (click)="clearSearch()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <p class="count" aria-live="polite">
+      Showing {{ results().length }} of 9 Devi
+    </p>
+
+    @if (results().length > 0) {
+      <div class="row g-4">
+        @for (devi of results(); track devi.slug) {
+          <div class="col-12 col-sm-6 col-lg-4">
+            <app-devi-card [devi]="devi" />
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <h2>No Devi found for "{{ query() }}"</h2>
+        <p>Check the spelling, or search by day number (1 to 9).</p>
+        <button mat-flat-button type="button" (click)="clearSearch()">Show all nine</button>
+      </div>
+    }
+  </div>
+</section>

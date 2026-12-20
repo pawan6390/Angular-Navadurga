@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-5">
+        <p class="brand hindi" lang="hi">नवदुर्गा</p>
+        <p class="blurb">
+          A learning portal on the nine forms of Maa Durga worshipped in Navratri and the temples associated with
+          Shakti worship.
+        </p>
+        <p class="mantra hindi" lang="sa">जय माता दी</p>
+      </div>
+
+      <nav class="col-6 col-md-3" aria-label="Footer navigation">
+        <h2>Explore</h2>
+        <ul>
+          @for (link of links; track link.path) {
+            <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="col-6 col-md-4">
+        <h2>Please note</h2>
+        <p class="note">
+          Stories are drawn from scripture and tradition, not historical records. Temple timings and rules change, so
+          confirm with the temple before travelling.
+        </p>
+      </div>
+    </div>
+    <p class="copy">&copy; {{ year }} Navadurga. A frontend-only learning project; no data leaves your browser.</p>
+  </div>
+</footer>

@@ -1,0 +1,30 @@
+.title {
+  font-family: var(--font-display);
+  color: var(--c-kumkum);
+}
+
+.content {
+  padding-bottom: 0;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  color: var(--c-muted);
+}
+
+.count {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.actions {
+  gap: 0.25rem;
+  padding: 0.75rem 1.5rem 1rem;
+}
+
+.spacer {
+  flex: 1;
+}

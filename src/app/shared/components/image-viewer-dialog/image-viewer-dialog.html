@@ -1,0 +1,21 @@
+<h2 mat-dialog-title class="title">{{ current().title }}</h2>
+
+<mat-dialog-content class="content">
+  <app-asset-image [asset]="current().asset" ratio="4 / 3" fit="contain" [priority]="true" />
+  <p class="caption">
+    {{ current().caption }}
+    <span class="count" aria-live="polite">Image {{ index() + 1 }} of {{ total }}</span>
+  </p>
+</mat-dialog-content>
+
+<mat-dialog-actions class="actions">
+  <button mat-icon-button type="button" (click)="showPrevious()" aria-label="Previous image">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <button mat-icon-button type="button" (click)="showNext()" aria-label="Next image">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+  <span class="spacer"></span>
+  <a mat-button [routerLink]="current().link" mat-dialog-close>Open page</a>
+  <button mat-flat-button type="button" mat-dialog-close>Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,32 @@
+@use 'tokens' as t;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.saved {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    @include t.surface(12px);
+    margin-bottom: 0.75rem;
+    padding: 0.8rem 1rem;
+  }
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    margin-bottom: 0.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--c-saffron-text);
+  }
+}

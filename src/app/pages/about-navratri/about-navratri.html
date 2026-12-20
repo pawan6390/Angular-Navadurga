@@ -1,0 +1,137 @@
+<app-page-header
+  title="About Navratri"
+  titleHi="नवरात्रि"
+  subtitle="The festival of nine nights devoted to the Devi: what it means, why it is kept and how it is observed."
+/>
+
+<div class="container content">
+  <section aria-labelledby="meaning-heading">
+    <h2 id="meaning-heading">What Navratri means</h2>
+    <p class="prose">
+      "Nava" means nine and "ratri" means night. Navratri is the nine-night festival in which the Devi is worshipped in her
+      many forms. The nine forms called Navadurga are Shailputri, Brahmacharini, Chandraghanta, Kushmanda, Skandamata,
+      Katyayani, Kalaratri, Mahagauri and Siddhidatri. The festival follows the Hindu lunar calendar, so its dates change
+      each year on the Gregorian calendar.
+    </p>
+  </section>
+
+  <section aria-labelledby="why-heading">
+    <h2 id="why-heading">Why it is celebrated</h2>
+    <p class="prose">
+      Two accounts are told most often. In the first, the gods were defeated by the buffalo demon Mahishasura and their
+      combined energy took the form of Durga, who fought him for nine nights and slew him on the tenth day. This story is
+      told in the Devi Mahatmya. In the second, tied to the Ramayana tradition, Rama is said to have worshipped the Devi
+      before his battle with Ravana, which links Navratri to Dussehra.
+    </p>
+    <p class="prose">
+      Beyond the stories, the festival is a season for fasting, reflection and renewal, and in many regions for community
+      gatherings. These accounts come from scripture and tradition rather than history.
+    </p>
+  </section>
+
+  <section aria-labelledby="forms-heading">
+    <h2 id="forms-heading">The nine forms, night by night</h2>
+    <div class="table-wrap">
+      <table class="forms">
+        <caption class="visually-hidden">Nine Navadurga forms with their day and colour</caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Devi</th>
+            <th scope="col">Day colour (2025 sequence)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (devi of devis; track devi.slug) {
+            <tr>
+              <th scope="row">{{ devi.day }}</th>
+              <td>
+                <a [routerLink]="['/devi', devi.slug]">{{ devi.nameEn }}</a>
+                <span class="hindi" lang="hi">{{ devi.nameHi }}</span>
+              </td>
+              <td>
+                <span class="swatch" [style.background]="devi.dayColour.hex" aria-hidden="true"></span>
+                {{ devi.dayColour.name }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="callout">
+      Many calendars assign each day's colour from the weekday it falls on, so the sequence moves every year. Regions and
+      families also differ. Treat the colours above as an example and check your local panchang.
+    </p>
+  </section>
+
+  <section aria-labelledby="days-heading">
+    <h2 id="days-heading">The significance of nine days</h2>
+    <p class="prose">
+      A widely told grouping gives the first three nights to Durga (strength), the next three to Lakshmi (prosperity) and
+      the last three to Saraswati (knowledge). Another reading connects the nine forms with stages of a devotee's inner
+      journey, from a firm beginning to discipline, courage, creativity, care, resolve, fearlessness, purity and
+      finally attainment. These are interpretations, and traditions emphasise different ones.
+    </p>
+  </section>
+
+  <section aria-labelledby="rituals-heading">
+    <h2 id="rituals-heading">Common rituals and worship practices</h2>
+    <ul class="plain">
+      @for (ritual of rituals; track ritual) {
+        <li>{{ ritual }}</li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="seasons-heading">
+    <h2 id="seasons-heading">Chaitra Navratri and Sharad Navratri</h2>
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="compare">
+          <h3>Chaitra Navratri</h3>
+          <p>
+            Falls in spring (March to April). In many regions it marks the start of the new year, kept as Gudi Padwa,
+            Ugadi or Chaitra Shukla Pratipada. Its ninth day is Ram Navami.
+          </p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="compare">
+          <h3>Sharad Navratri</h3>
+          <p>
+            Falls in autumn (September to October) and is the best known and largest. It ends with Vijayadashami, also
+            called Dussehra, and is the season of Durga Puja in Bengal.
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="prose extra">
+      Two more, the Gupt (hidden) Navratris, are observed in the months of Ashadha and Magha, mainly by Tantric and
+      Shakta practitioners.
+    </p>
+  </section>
+
+  <section aria-labelledby="regions-heading">
+    <h2 id="regions-heading">How regions observe it</h2>
+    <div class="row g-4">
+      @for (region of regions; track region.name) {
+        <div class="col-12 col-md-6">
+          <div class="compare">
+            <h3>{{ region.name }}</h3>
+            <p>{{ region.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="puja-heading">
+    <h2 id="puja-heading">Durga Puja</h2>
+    <p class="prose">
+      Durga Puja is the form of the festival celebrated most grandly in Bengal and nearby regions. The main days run from
+      Shashthi to Dashami. Mahalaya, a few days before, marks the start of the festival season. The Devi is shown as
+      Mahishasuramardini, flanked by her children Ganesha, Kartikeya, Lakshmi and Saraswati. On Dashami, the idols are
+      immersed in water. Devotees also mark Sandhi Puja, the special worship at the junction of Ashtami and Navami.
+    </p>
+  </section>
+</div>

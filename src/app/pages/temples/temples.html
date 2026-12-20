@@ -1,0 +1,53 @@
+<app-page-header
+  title="Temples and Shakti Peeths"
+  titleHi="शक्तिपीठ और देवी मंदिर"
+  subtitle="Famous shrines of the Devi across India, each described by the deity actually worshipped there."
+/>
+
+<section class="page-section">
+  <div class="container">
+    <p class="callout intro-note">
+      Not every temple here belongs to one of the nine Navadurga forms. Vaishno Devi, Kamakhya, Kalighat and Meenakshi,
+      for example, are shrines of their own deities, and each card says which. Postal addresses are not listed; every
+      "Get directions" link searches Google Maps by temple name and town.
+    </p>
+
+    <form class="filters" [formGroup]="filterForm" aria-label="Filter temples" (submit)="$event.preventDefault()">
+      <mat-form-field appearance="outline" class="query">
+        <mat-label>Search temples</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput type="search" formControlName="query" placeholder="Name, town, state or deity" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="state">
+        <mat-label>State</mat-label>
+        <mat-select formControlName="state">
+          <mat-option value="">All states</mat-option>
+          @for (state of states; track state) {
+            <mat-option [value]="state">{{ state }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-slide-toggle formControlName="shaktiPeethOnly">Shakti Peeths only</mat-slide-toggle>
+    </form>
+
+    <p class="count" aria-live="polite">Showing {{ results().length }} of {{ total }} temples</p>
+
+    @if (results().length > 0) {
+      <div class="row g-4">
+        @for (temple of results(); track temple.slug) {
+          <div class="col-12 col-sm-6 col-lg-4">
+            <app-temple-card [temple]="temple" />
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <h2>No temples match these filters</h2>
+        <p>Try a different search word, or clear the state and Shakti Peeth filters.</p>
+        <button mat-flat-button type="button" (click)="reset()">Clear filters</button>
+      </div>
+    }
+  </div>
+</section>

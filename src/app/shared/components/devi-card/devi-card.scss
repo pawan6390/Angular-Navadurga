@@ -1,0 +1,55 @@
+@use 'tokens' as t;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.card {
+  @include t.surface;
+  @include t.lift-on-hover;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+}
+
+.day {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.name-hi {
+  margin: 0;
+  color: var(--c-saffron-text);
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin-bottom: 0.4rem;
+}
+
+.summary {
+  flex: 1;
+  margin: 0 0 1rem;
+  color: var(--c-muted);
+  font-size: 0.98rem;
+}

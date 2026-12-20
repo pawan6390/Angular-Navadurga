@@ -1,0 +1,21 @@
+.search {
+  width: 100%;
+  max-width: 480px;
+}
+
+.count {
+  margin: 0 0 1.5rem;
+  color: var(--c-muted);
+}
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--c-gold);
+  border-radius: 14px;
+  background: var(--c-cream);
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

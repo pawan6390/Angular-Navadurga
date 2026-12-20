@@ -1,0 +1,80 @@
+@use 'tokens' as t;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid var(--c-gold);
+}
+
+mat-toolbar {
+  height: 68px;
+  padding: 0;
+  background: var(--c-kumkum);
+  color: var(--c-cream);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--c-cream);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-color: var(--c-gold);
+  }
+}
+
+.brand-hi {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.brand-en {
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+
+  @include t.down(sm) {
+    display: none;
+  }
+}
+
+.desktop-nav {
+  gap: 0.25rem;
+
+  a {
+    padding: 0.5rem 0.9rem;
+    color: var(--c-cream);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: #fff;
+      border-bottom-color: rgb(201 154 46 / 60%);
+    }
+
+    &.active {
+      border-bottom-color: var(--c-gold);
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline-color: var(--c-gold);
+    }
+  }
+}
+
+.menu-button {
+  color: var(--c-cream);
+}

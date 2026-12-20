@@ -1,0 +1,18 @@
+<article class="card">
+  <app-asset-image [asset]="temple().image" ratio="3 / 2" />
+
+  <div class="body">
+    <p class="name-hi hindi" lang="hi">{{ temple().nameHi }}</p>
+    <h3>{{ temple().nameEn }}</h3>
+    <p class="place">{{ temple().place }}, {{ temple().state }}</p>
+    <p class="deity">{{ temple().mainDeity }}</p>
+
+    @if (temple().shaktiPeeth === 'yes') {
+      <span class="chip">Shakti Peeth</span>
+    }
+
+    <a mat-stroked-button [routerLink]="['/temples', temple().slug]" [attr.aria-label]="'View details of ' + temple().nameEn">
+      View Details
+    </a>
+  </div>
+</article>

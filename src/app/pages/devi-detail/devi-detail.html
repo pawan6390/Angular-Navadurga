@@ -1,0 +1,187 @@
+<article>
+  <header class="intro">
+    <div class="container">
+      <a mat-button class="back" routerLink="/devi">
+        <mat-icon>arrow_back</mat-icon>
+        Back to All Devi
+      </a>
+
+      <div class="row g-5 align-items-start">
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="portrait">
+            <app-asset-image [asset]="devi().image" ratio="4 / 5" [priority]="true" />
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-8">
+          <p class="day-badge" [style.background]="devi().dayColour.hex" [style.color]="devi().dayColour.onColour">
+            Day {{ devi().day }} of Navratri
+          </p>
+          <p class="name-hi hindi" lang="hi">{{ devi().nameHi }}</p>
+          <h1>{{ devi().nameEn }}</h1>
+          <p class="tagline">{{ devi().tagline }}</p>
+
+          <p class="prose">{{ devi().introEn }}</p>
+          <p class="prose hindi-text" lang="hi">{{ devi().introHi }}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container body">
+    <section aria-labelledby="facts-heading">
+      <h2 id="facts-heading">At a glance</h2>
+      <dl class="facts">
+        <div>
+          <dt>Meaning of the name</dt>
+          <dd>
+            {{ devi().meaningEn }}
+            <span class="hindi-text" lang="hi">{{ devi().meaningHi }}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>Day colour</dt>
+          <dd>
+            <span class="swatch" [style.background]="devi().dayColour.hex" aria-hidden="true"></span>
+            {{ devi().dayColour.name }}
+          </dd>
+        </div>
+        <div>
+          <dt>Arms</dt>
+          <dd>{{ devi().arms }}</dd>
+        </div>
+        <div>
+          <dt>Vehicle</dt>
+          <dd>{{ devi().vehicle }}</dd>
+        </div>
+      </dl>
+      <p class="callout">
+        Day colours here follow the 2025 Sharad Navratri sequence. Most calendars choose each day's colour from the
+        weekday it falls on, so it changes every year and differs between regions. Check your local panchang for the
+        current year.
+      </p>
+    </section>
+
+    <section aria-labelledby="sig-heading">
+      <h2 id="sig-heading">Religious and spiritual significance</h2>
+      @for (paragraph of devi().significance; track $index) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+    </section>
+
+    <section aria-labelledby="story-heading">
+      <h2 id="story-heading">Story and tradition</h2>
+      @for (paragraph of devi().story; track $index) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+      <p class="callout">
+        These stories come from the Puranas and from living tradition. They describe belief and are not historically
+        verified events. Accounts differ between texts and regions.
+      </p>
+    </section>
+
+    <section aria-labelledby="icon-heading">
+      <h2 id="icon-heading">Appearance and iconography</h2>
+      <p class="prose">{{ devi().appearance }}</p>
+      <div class="row g-4 icons">
+        <div class="col-12 col-md-6">
+          <h3>Weapons</h3>
+          @if (devi().weapons.length > 0) {
+            <ul class="chips">
+              @for (item of devi().weapons; track item) {
+                <li class="chip">{{ item }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="muted">None are traditionally shown in this form.</p>
+          }
+        </div>
+        <div class="col-12 col-md-6">
+          <h3>Symbols</h3>
+          <ul class="chips">
+            @for (item of devi().symbols; track item) {
+              <li class="chip">{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="mantra-heading">
+      <h2 id="mantra-heading">Mantra</h2>
+      <figure class="mantra">
+        <blockquote class="verse" lang="sa">{{ devi().mantra.devanagari }}</blockquote>
+        <figcaption>
+          <p class="translit">{{ devi().mantra.transliteration }}</p>
+          <p><strong>Meaning:</strong> {{ devi().mantra.meaningEn }}</p>
+          <p class="hindi-text" lang="hi"><strong>अर्थ:</strong> {{ devi().mantra.meaningHi }}</p>
+        </figcaption>
+      </figure>
+      <p class="muted small">
+        This is the traditional dhyana verse as commonly recited. Spellings and verses can vary between printed editions,
+        so check with a priest or your family text if you recite it formally.
+      </p>
+    </section>
+
+    <section aria-labelledby="worship-heading">
+      <h2 id="worship-heading">Offerings and worship</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h3>Traditional offerings</h3>
+          <ul class="plain">
+            @for (item of devi().offerings; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3>How devotees worship</h3>
+          <ul class="plain">
+            @for (item of devi().worship; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+      <h3>Significance of the day</h3>
+      <p class="prose">{{ devi().daySignificance }}</p>
+    </section>
+
+    <section aria-labelledby="temples-heading">
+      <h2 id="temples-heading">Temples associated with her</h2>
+      <ul class="temple-list">
+        @for (temple of devi().temples; track temple.name) {
+          <li>
+            <strong>{{ temple.name }}</strong>
+            <span class="where">{{ temple.location }}</span>
+            <span class="note">{{ temple.note }}</span>
+          </li>
+        }
+      </ul>
+      <p class="muted small">
+        Local shrines are listed from tradition. Confirm the location and timings with local sources before travelling.
+        For major Shakti Peeths, see the <a routerLink="/temples">Temples page</a>.
+      </p>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next Devi">
+      @if (neighbours().previous; as previous) {
+        <a mat-stroked-button [routerLink]="['/devi', previous.slug]">
+          <mat-icon>chevron_left</mat-icon>
+          Previous: {{ previous.nameEn }}
+        </a>
+      } @else {
+        <span></span>
+      }
+      <a mat-button routerLink="/devi">Back to All Devi</a>
+      @if (neighbours().next; as next) {
+        <a mat-stroked-button [routerLink]="['/devi', next.slug]">
+          Next: {{ next.nameEn }}
+          <mat-icon iconPositionEnd>chevron_right</mat-icon>
+        </a>
+      } @else {
+        <span></span>
+      }
+    </nav>
+  </div>
+</article>

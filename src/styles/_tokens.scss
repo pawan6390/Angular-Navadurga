@@ -1,0 +1,47 @@
+@use 'sass:map';
+
+// Breakpoints match Bootstrap 5 so the grid utilities and our own rules switch together.
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name) - 0.02px) {
+    @content;
+  }
+}
+
+// One surface style for every card on the site.
+@mixin surface($radius: 14px) {
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: $radius;
+  box-shadow: 0 1px 2px rgb(60 30 10 / 6%), 0 6px 18px rgb(60 30 10 / 6%);
+}
+
+@mixin lift-on-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgb(60 30 10 / 8%), 0 12px 28px rgb(60 30 10 / 12%);
+  }
+}
+
+@mixin prose {
+  max-width: 68ch;
+  line-height: 1.75;
+
+  p {
+    margin: 0 0 1em;
+  }
+}

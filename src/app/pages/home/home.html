@@ -1,0 +1,114 @@
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-12 col-lg-7">
+        <p class="verse hindi" lang="sa">
+          या देवी सर्वभूतेषु<br />
+          शक्तिरूपेण संस्थिता
+        </p>
+        <h1>Nine nights, nine forms of Maa Durga</h1>
+        <p class="lead">
+          Navratri is the Hindu festival of nine nights devoted to the Devi. On each night one of the nine forms, known
+          together as Navadurga, is worshipped. Read their stories, mantras and meanings, and find the temples where
+          devotees gather.
+        </p>
+        <p class="translation">"To the Goddess who lives in every being as Shakti."</p>
+        <div class="actions">
+          <a mat-flat-button class="btn-gold" routerLink="/devi">Explore Devi</a>
+          <a mat-stroked-button class="btn-outline" routerLink="/temples">Explore Temples</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-8 col-lg-5 mx-auto">
+        <div class="hero-frame">
+          <app-asset-image [asset]="heroImage" ratio="4 / 5" [priority]="true" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="day-strip" aria-label="Nine days of Navratri">
+    @for (devi of devis; track devi.slug) {
+      <a
+        [routerLink]="['/devi', devi.slug]"
+        [style.background]="devi.dayColour.hex"
+        [style.color]="devi.dayColour.onColour"
+      >
+        <span class="d">Day {{ devi.day }}</span>
+        <span class="n hindi" lang="hi">{{ devi.nameHi }}</span>
+      </a>
+    }
+  </nav>
+</section>
+
+<section class="page-section" aria-labelledby="devi-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="devi-heading">The nine Devi</h2>
+      <p class="muted">
+        Each form has her own story, weapons and mantra. Colours on the cards show the day colour used in the 2025 Sharad
+        Navratri calendar; they change from year to year.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      @for (devi of devis; track devi.slug) {
+        <div class="col-12 col-sm-6 col-lg-4">
+          <app-devi-card [devi]="devi" />
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--tint" aria-labelledby="nine-days-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="nine-days-heading">Why nine days?</h2>
+      <p class="prose">
+        Navratri means "nine nights". The number is read in many ways. A common one divides the nights into three sets of
+        three, each given to one aspect of the Devi. Other traditions, such as the Bengali Durga Puja, keep the main rituals
+        for the last five days. You can read more on the <a routerLink="/about-navratri">About Navratri</a> page.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      @for (set of daySets; track set.days) {
+        <div class="col-12 col-md-4">
+          <div class="set">
+            <h3>{{ set.days }}</h3>
+            <p class="power">{{ set.power }}</p>
+            <p>{{ set.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="temples-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="temples-heading">Shakti Peeths and famous Durga temples</h2>
+      <p class="muted">
+        Shakti Peeths are shrines linked in tradition with the body of Sati. Each temple on this site is described by the
+        deity actually worshipped there.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      @for (temple of featuredTemples; track temple.slug) {
+        <div class="col-12 col-sm-6 col-lg-3">
+          <app-temple-card [temple]="temple" />
+        </div>
+      }
+    </div>
+
+    <div class="more">
+      <a mat-flat-button routerLink="/temples">
+        Explore Temples
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+    </div>
+  </div>
+</section>

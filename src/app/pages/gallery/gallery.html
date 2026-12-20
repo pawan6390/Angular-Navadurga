@@ -1,0 +1,29 @@
+<app-page-header
+  title="Gallery"
+  titleHi="चित्र दीर्घा"
+  subtitle="The nine Devi and the famous temples. Select a picture to see it larger; use the arrow keys to move between pictures."
+/>
+
+<section class="page-section">
+  <div class="container">
+    <div class="toolbar">
+      <mat-button-toggle-group
+        aria-label="Filter gallery pictures"
+        [value]="category()"
+        (change)="setCategory($event.value)"
+      >
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="devi">Nine Devi</mat-button-toggle>
+        <mat-button-toggle value="temple">Temples</mat-button-toggle>
+      </mat-button-toggle-group>
+      <p class="count" aria-live="polite">{{ images().length }} pictures</p>
+    </div>
+
+    <p class="callout note">
+      Pictures marked "Image asset required" have not been added yet. Drop licensed photographs into the
+      <code>public/images</code> folders using the file names shown, and they appear here automatically.
+    </p>
+
+    <app-image-gallery [images]="images()" />
+  </div>
+</section>

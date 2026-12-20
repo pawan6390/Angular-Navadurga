@@ -1,0 +1,39 @@
+<header class="site-header">
+  <mat-toolbar>
+    <div class="container bar">
+      <a class="brand" routerLink="/" aria-label="Navadurga, home page">
+        <span class="brand-hi hindi" lang="hi">नवदुर्गा</span>
+        <span class="brand-en">Navadurga</span>
+      </a>
+
+      <nav class="desktop-nav d-none d-lg-flex" aria-label="Main navigation">
+        @for (link of links; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: link.exact }"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      <button
+        class="d-lg-none menu-button"
+        mat-icon-button
+        type="button"
+        [matMenuTriggerFor]="mobileMenu"
+        aria-label="Open navigation menu"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <mat-menu #mobileMenu="matMenu" xPosition="before">
+        @for (link of links; track link.path) {
+          <a mat-menu-item [routerLink]="link.path">{{ link.label }}</a>
+        }
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+</header>

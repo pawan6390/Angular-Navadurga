@@ -1,0 +1,92 @@
+@use 'tokens' as t;
+
+.content {
+  padding-block: 2.5rem 3rem;
+
+  section {
+    margin-bottom: 2.75rem;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.forms {
+  @include t.surface(12px);
+  width: 100%;
+  min-width: 420px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  th,
+  td {
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  thead th {
+    background: var(--c-cream);
+    color: var(--c-kumkum);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .hindi {
+    margin-left: 0.6rem;
+    color: var(--c-saffron-text);
+  }
+}
+
+.swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.35rem;
+  vertical-align: -2px;
+  border: 1px solid rgb(0 0 0 / 30%);
+  border-radius: 50%;
+}
+
+.plain {
+  max-width: 68ch;
+  padding-left: 1.2rem;
+
+  li {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.compare {
+  @include t.surface;
+  height: 100%;
+  padding: 1.25rem 1.4rem;
+  border-top: 4px solid var(--c-gold);
+
+  h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.extra {
+  margin-top: 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

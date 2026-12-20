@@ -1,0 +1,63 @@
+.site-footer {
+  margin-top: 2rem;
+  padding: 3rem 0 1.5rem;
+  background: var(--c-kumkum);
+  color: var(--c-cream);
+  border-top: 4px solid var(--c-gold);
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--c-gold);
+}
+
+.brand {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.blurb,
+.note {
+  margin: 0 0 1rem;
+  max-width: 44ch;
+  font-size: 0.98rem;
+  opacity: 0.92;
+}
+
+.mantra {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--c-gold);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
+a {
+  color: var(--c-cream);
+
+  &:hover {
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: var(--c-gold);
+  }
+}
+
+.copy {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(251 243 228 / 25%);
+  font-size: 0.88rem;
+  opacity: 0.8;
+}

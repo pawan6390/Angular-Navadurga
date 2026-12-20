@@ -1,0 +1,77 @@
+<app-page-header
+  title="Feedback"
+  titleHi="आपकी राय"
+  subtitle="Tell us what to correct or add. This form is a demonstration: there is no server behind it."
+/>
+
+<section class="page-section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-12 col-lg-7">
+        <p class="callout">
+          This site has no backend, so no email is sent and nobody receives your message. When you submit, your feedback
+          is stored in this browser's local storage so you can see that the form works. You can delete it below.
+        </p>
+
+        <form class="form" [formGroup]="form" #formDirective="ngForm" (ngSubmit)="submit(formDirective)" novalidate>
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" autocomplete="name" required />
+            @if (form.controls.name.hasError('required')) {
+              <mat-error>Enter your name.</mat-error>
+            } @else if (form.controls.name.hasError('minlength')) {
+              <mat-error>Name must be at least 2 characters.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" autocomplete="email" required />
+            @if (form.controls.email.hasError('required')) {
+              <mat-error>Enter your email address.</mat-error>
+            } @else if (form.controls.email.hasError('email')) {
+              <mat-error>Enter a valid email address, such as name&#64;example.com.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Message</mat-label>
+            <textarea matInput rows="6" formControlName="message" required></textarea>
+            <mat-hint align="end">{{ form.controls.message.value.length }} / 1000</mat-hint>
+            @if (form.controls.message.hasError('required')) {
+              <mat-error>Write a message.</mat-error>
+            } @else if (form.controls.message.hasError('minlength')) {
+              <mat-error>Message must be at least 10 characters.</mat-error>
+            } @else if (form.controls.message.hasError('maxlength')) {
+              <mat-error>Message must be 1000 characters or fewer.</mat-error>
+            }
+          </mat-form-field>
+
+          <div>
+            <button mat-flat-button type="submit">
+              <mat-icon>send</mat-icon>
+              Save feedback
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <h2>Saved on this device</h2>
+        @if (savedEntries().length > 0) {
+          <ul class="saved">
+            @for (entry of savedEntries(); track entry.savedAt) {
+              <li>
+                <p class="meta">{{ entry.name }}, {{ entry.savedAt | date: 'd MMM y, h:mm a' }}</p>
+                <p>{{ entry.message }}</p>
+              </li>
+            }
+          </ul>
+          <button mat-stroked-button type="button" (click)="clearSaved()">Delete saved feedback</button>
+        } @else {
+          <p class="muted">Nothing saved yet. Entries you submit will appear here.</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

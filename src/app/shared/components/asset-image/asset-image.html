@@ -1,0 +1,38 @@
+<div class="frame" [style.aspect-ratio]="ratio()">
+  @if (state() !== 'error') {
+    <img
+      [src]="asset().src"
+      [alt]="asset().alt"
+      [attr.loading]="priority() ? 'eager' : 'lazy'"
+      [attr.fetchpriority]="priority() ? 'high' : 'auto'"
+      decoding="async"
+      [style.object-fit]="fit()"
+      [class.ready]="state() === 'loaded'"
+      (load)="state.set('loaded')"
+      (error)="state.set('error')"
+    />
+  }
+
+  @if (state() === 'loading') {
+    <div class="skeleton" aria-hidden="true"></div>
+  }
+
+  @if (state() === 'error') {
+    <div class="missing" role="img" [attr.aria-label]="'Image unavailable: ' + asset().alt">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M32 10c6 8 6 16 0 24-6-8-6-16 0-24z" />
+          <path d="M14 26c9 0 15 4 18 11-9 1-16-3-18-11zM50 26c-9 0-15 4-18 11 9 1 16-3 18-11z" />
+          <path d="M20 44c6-2 10-1 12 3 2-4 6-5 12-3-4 6-9 8-12 8s-8-2-12-8z" />
+        </g>
+      </svg>
+      <p class="title">Image unavailable</p>
+      <p class="path">Check your internet connection or open the image source link below.</p>
+    </div>
+  }
+</div>
+@if (asset().credit?.url) {
+  <a class="credit-link" [href]="asset().credit?.url" target="_blank" rel="noopener noreferrer">
+    Image source &amp; licence
+  </a>
+}

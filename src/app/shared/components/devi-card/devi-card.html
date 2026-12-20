@@ -1,0 +1,17 @@
+<article class="card">
+  <div class="media">
+    <app-asset-image [asset]="devi().image" ratio="4 / 5" />
+    <span class="day" [style.background]="devi().dayColour.hex" [style.color]="devi().dayColour.onColour">
+      Day {{ devi().day }}
+    </span>
+  </div>
+
+  <div class="body">
+    <p class="name-hi hindi" lang="hi">{{ devi().nameHi }}</p>
+    <h3>{{ devi().nameEn }}</h3>
+    <p class="summary">{{ devi().summary }}</p>
+    <a mat-stroked-button [routerLink]="['/devi', devi().slug]" [attr.aria-label]="'View details of ' + devi().nameEn">
+      View Details
+    </a>
+  </div>
+</article>

@@ -1,0 +1,11 @@
+<header class="page-header">
+  <div class="container">
+    @if (titleHi()) {
+      <p class="title-hi hindi" lang="hi">{{ titleHi() }}</p>
+    }
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p class="subtitle">{{ subtitle() }}</p>
+    }
+  </div>
+</header>

@@ -1,0 +1,105 @@
+<article>
+  <header class="intro">
+    <div class="container">
+      <a mat-button class="back" routerLink="/temples">
+        <mat-icon>arrow_back</mat-icon>
+        Back to all temples
+      </a>
+
+      <div class="row g-5 align-items-center">
+        <div class="col-12 col-lg-6">
+          <p class="name-hi hindi" lang="hi">{{ temple().nameHi }}</p>
+          <h1>{{ temple().nameEn }}</h1>
+          <p class="where">{{ temple().place }}, {{ temple().district }} district, {{ temple().state }}</p>
+          <p class="peeth chip">{{ peethLabel() }}</p>
+          <p class="prose">{{ temple().locationSummary }}</p>
+          <div class="actions">
+            <a mat-flat-button [href]="directionsUrl()" target="_blank" rel="noopener noreferrer">
+              <mat-icon>directions</mat-icon>
+              Get directions
+              <span class="visually-hidden">(opens Google Maps in a new tab)</span>
+            </a>
+            @if (temple().officialLink; as link) {
+              <a mat-stroked-button [href]="link.url" target="_blank" rel="noopener noreferrer">
+                <mat-icon>open_in_new</mat-icon>
+                {{ link.label }}
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            }
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="photo">
+            <app-asset-image [asset]="temple().image" ratio="3 / 2" [priority]="true" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container body">
+    <section aria-labelledby="deity-heading">
+      <h2 id="deity-heading">Main deity and connection with Navratri</h2>
+      <p class="prose"><strong>{{ temple().mainDeity }}.</strong> {{ temple().deityNote }}</p>
+      <p class="prose">{{ temple().navratriNote }}</p>
+    </section>
+
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">History and significance</h2>
+      @for (paragraph of temple().history; track $index) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+      <p class="prose">{{ temple().significance }}</p>
+      <p class="callout">
+        Histories of temples mix documented records with devotional tradition. Where the date or origin is uncertain, it
+        is described as tradition rather than fact.
+      </p>
+    </section>
+
+    <section aria-labelledby="visit-heading">
+      <h2 id="visit-heading">Planning a visit</h2>
+      <dl class="facts">
+        <div>
+          <dt>Festivals</dt>
+          <dd>
+            <ul class="chips">
+              @for (festival of temple().festivals; track festival) {
+                <li class="chip">{{ festival }}</li>
+              }
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Best time to visit</dt>
+          <dd>{{ temple().bestSeason }}</dd>
+        </div>
+        <div>
+          <dt>Nearest railway</dt>
+          <dd>{{ temple().transport.railway }}</dd>
+        </div>
+        <div>
+          <dt>Nearest airport</dt>
+          <dd>{{ temple().transport.airport }}</dd>
+        </div>
+        @if (temple().transport.note; as note) {
+          <div>
+            <dt>Good to know</dt>
+            <dd>{{ note }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="callout">{{ temple().verificationNote }}</p>
+    </section>
+
+    <nav class="pager" aria-label="Temple page navigation">
+      <a mat-button routerLink="/temples">
+        <mat-icon>arrow_back</mat-icon>
+        All temples
+      </a>
+      <a mat-stroked-button routerLink="/devi">
+        Explore the nine Devi
+        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+      </a>
+    </nav>
+  </div>
+</article>

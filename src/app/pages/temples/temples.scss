@@ -1,0 +1,42 @@
+@use 'tokens' as t;
+
+.intro-note {
+  max-width: 78ch;
+  margin-bottom: 1.75rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+
+  .query {
+    flex: 2 1 280px;
+  }
+
+  .state {
+    flex: 1 1 200px;
+  }
+
+  mat-slide-toggle {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.count {
+  margin: 0 0 1.5rem;
+  color: var(--c-muted);
+}
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--c-gold);
+  border-radius: 14px;
+  background: var(--c-cream);
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,13 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<app-navbar />
+
+@if (isNavigating()) {
+  <mat-progress-bar class="route-progress" mode="indeterminate" aria-label="Loading page" />
+}
+
+<main id="main-content" #mainContent tabindex="-1">
+  <router-outlet />
+</main>
+
+<app-footer />
